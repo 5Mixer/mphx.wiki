@@ -1,0 +1,22 @@
+### Initialising.
+To create the server just initialise a new `mphx.server.Server`. First pass the IP for the server and then the port. The IP should generally be `127.0.0.1` if you don't know what changing that means. The port can be anything that isn't claimed by the computer. The clients will automatically be able to connect.
+
+`var serverObject = new mphx.server.Server("127.0.0.1",8000);`
+
+### Keeping track of players
+To keep track of players, nothing is done automatically, however it is easy to manage them. You can create a player map that maps a `Connection` to player data. This means that it is easy to get the player a connection belongs to. The `Player` class can ofcourse be anything you like, however it is simpler to keep this as a small data object, rather than a large object created by your graphics library.
+`typedef PlayerData = { x: Int, y: Int, id: String }`
+
+`public var players:Map<mphx.tcp.Connection,PlayerData>;`
+
+### Sending a message to every client
+In order to send a message/event to **every** client connected to the server, the broadcast method should be used.
+`serverObject.broadcast("Event Name",dataToBeSent)`
+
+### Listening to messages from the client
+In order to respond to a message from the client, events are used.
+
+    serverObject.events.on("Event Name",function (dataFromClient,sender){
+
+    });
+
