@@ -15,3 +15,10 @@ See the 'haxeflixel' example of this in practise.
 ###Sending a message to the server.
 In order to send a message and some data to the server, call the `send` method. The data can be anything you like, including anonymous objects.
 `clientObject.send("Event Name",someData)`
+
+###Detecting a disconnection.
+Clients have a variable called `onConnectionClose` which is of type `String->Void`. This is a variable that points to a function with one string argument, and returns nothing. ([more info here](http://haxe.org/manual/lf-function-bindings.html)). The string argument will be the reason for the request to close. Here is an example of using the disconnect function binding.
+
+    client.onConnectionClose = function (reason:String){
+        trace("The client disconnected because "+reason". Check your internet and try again soon.");
+    }
