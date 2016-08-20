@@ -4,13 +4,13 @@ To create the server just initialise a new `mphx.server.Server`. First pass the 
 `var serverObject = new mphx.server.Server("127.0.0.1",8000);`
 
 ### Keeping track of players
-To keep track of players, nothing is done automatically, however it is easy to manage them. You can create a player map that maps a `Connection` to player data. This means that it is easy to get the player a connection belongs to. The `Player` class can ofcourse be anything you like, however it is simpler to keep this as a small data object, rather than a large object created by your graphics library.
+To keep track of players, nothing is done automatically, however it is easy to manage them. You can create a player map that maps a `Connection` to player data. This means that it is easy to get the player a connection belongs to. The `Player` class can of course be anything you like, however it is simpler to keep this as a small data object, rather than a large object created by your graphics library.
 `typedef PlayerData = { x: Int, y: Int, id: String }`
 
 `public var players:Map<mphx.tcp.Connection,PlayerData>;`
 
 ### Sending a message to a specific client
-Sending a message to a specific client is quite easy, you just need to have access to it's connection/client socket. From that, you can just call `clientConnection.send("EventName",{data:`123})`. This connection can be accessed by a 'recieve' event call, where the second function argument is the socket. Thus, to respond to a sent message, just use this.
+Sending a message to a specific client is quite easy, you just need to have access to it's connection/client socket. From that, you can just call `clientConnection.send("EventName",{data:123})`. This connection can be accessed by a 'receive' event call, where the second function argument is the socket. Thus, to respond to a sent message, just use this.
 
     serverObject.events.on("Event Name",function (dataFromClient,sender){
         //Reply to the sender.
