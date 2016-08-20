@@ -9,6 +9,16 @@ To keep track of players, nothing is done automatically, however it is easy to m
 
 `public var players:Map<mphx.tcp.Connection,PlayerData>;`
 
+### Sending a message to a specific client
+Sending a message to a specific client is quite easy, you just need to have access to it's connection/client socket. From that, you can just call `clientConnection.send("EventName",{data:`123})`. This connection can be accessed by a 'recieve' event call, where the second function argument is the socket. Thus, to respond to a sent message, just use this.
+
+    serverObject.events.on("Event Name",function (dataFromClient,sender){
+        //Reply to the sender.
+        sender.send("Response",{"responseData":"Hello to you to!"})
+    });
+
+The same goes with accessing a player from a map mentioned above. Just `.get(` from the map and call `.send(`
+
 ### Sending a message to every client
 In order to send a message/event to **every** client connected to the server, the broadcast method should be used.
 `serverObject.broadcast("Event Name",dataToBeSent)`
