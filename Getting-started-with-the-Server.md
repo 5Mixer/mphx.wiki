@@ -33,6 +33,6 @@ In order to respond to a message from the client, events are used.
 ###Detecting a disconnection.
 Servers have a variable called `onConnectionClose` which is of type `IConnection->Void`. This is a variable that points to a function with one `IConnection` argument, and returns nothing. ([more info here](http://haxe.org/manual/lf-function-bindings.html)). The IConnection argument will be the connection that was terminated. An example of using this is shown below.
 
-    server.onConnectionClose = function (connection:IConnection){
-        trace("A client disconnected from the game.");
+    server.onConnectionClose = function (reason:String, connection:IConnection){
+        trace("A client disconnected from the game. "+reason);
     }
